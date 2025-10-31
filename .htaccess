@@ -1,0 +1,76 @@
+Header set Content-Security-Policy "frame-src 'self' https://www.google.com;"
+Options -MultiViews
+
+# PHP Upload Ayarları
+php_value upload_max_filesize 50M
+php_value post_max_size 50M
+php_value max_execution_time 300
+php_value memory_limit 256M
+php_value file_uploads On
+
+# Güvenlik için uploads klasörüne PHP dosyası yüklenmesini engelle
+<Directory "uploads">
+    <Files "*.php">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.phtml">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.php3">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.php4">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+    <Files "*.php5">
+        Order Deny,Allow
+        Deny from all
+    </Files>
+</Directory>
+
+# MIME type ayarları
+AddType image/webp .webp
+
+# URL Rewrite - Temiz URL'ler için (sadece frontend)
+RewriteEngine On
+
+# Admin paneli için: .php'siz URL'leri .php'ye yönlendir (sadece üst seviye dosyalar)
+RewriteCond %{REQUEST_URI} ^/admin/
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^admin/([A-Za-z0-9_-]+)/?$ admin/$1.php [L,QSA]
+
+# Admin paneli tamamen korunması - diğer rewrite kurallarını uygulama
+RewriteRule ^admin - [L]
+
+# Ana sayfa için
+RewriteRule ^$ index.php [L]
+
+# Dinamik sayfa yönlendirmeleri (sadece frontend için)
+RewriteRule ^anasayfa/?$ index.php?page=anasayfa [L,QSA]
+RewriteRule ^hakkimizda/?$ index.php?page=hakkimizda [L,QSA]
+RewriteRule ^hizmetler/?$ index.php?page=hizmetler [L,QSA]
+RewriteRule ^galeri/?$ index.php?page=galeri [L,QSA]
+RewriteRule ^etkinlikler/?$ index.php?page=etkinlikler [L,QSA]
+RewriteRule ^iletisim/?$ index.php?page=iletisim [L,QSA]
+RewriteRule ^rezervasyon/?$ rezervasyon.php [L,QSA]
+
+# Query string'li URL'leri temizle (sadece frontend için)
+RewriteCond %{THE_REQUEST} \s/+index\.php\?page=([^\s&]+) [NC]
+RewriteCond %{REQUEST_URI} !^/admin/
+RewriteRule ^ /%1? [R=301,L]
+
+# .php uzantısını URL'den kaldır (sadece frontend için)
+RewriteCond %{THE_REQUEST} /([^.]+)\.php [NC]
+RewriteCond %{REQUEST_URI} !^/admin/
+RewriteRule ^ /%1? [NC,L,R=301]
+
+# Genel .php uzantısını gizle (sadece frontend için)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !^/admin/
+RewriteRule ^([^\.]+)$ $1.php [NC,L]

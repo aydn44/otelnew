@@ -1,0 +1,7 @@
+Options -MultiViews
+RewriteEngine On
+
+# Admin klasöründe .php uzantısını opsiyonel yap
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA]

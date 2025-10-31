@@ -1,0 +1,212 @@
+==============================================
+🚀 WIDGET SİSTEMİ - HIZLI BAŞLANGIÇ REHBERİ
+==============================================
+
+📦 KURULUM (3 ADIM)
+==============================================
+
+1️⃣ SQL ÇALIŞTIR
+--------------------
+phpMyAdmin → Import → sql/widget_system.sql
+
+Veya terminal:
+mysql -u root -p veritabaniadi < sql/widget_system.sql
+
+
+2️⃣ ADMIN MENÜYE EKLE
+--------------------
+includes/admin_sidebar.php dosyasını aç ve ekle:
+
+<a href="/admin/widget-manager.php" class="sidebar-link">
+    <i class="fas fa-th-large mr-2"></i>Widget Yönetimi
+</a>
+
+
+3️⃣ TESTet ET
+--------------------
+✅ Admin Panel → Widget Yönetimi
+✅ Ana sayfayı aç → Widget'lar görünmeli!
+
+
+==============================================
+🎨 İLK WIDGET'INI EKLE
+==============================================
+
+ADIM 1: Admin Panel → Widget Yönetimi → Yeni Widget Ekle
+
+ADIM 2: Rezervasyon Widget Ekle
+--------------------------------
+Widget Tipi: Rezervasyon Widget
+Konum: Sağ Alt (bottom-right)
+
+🇹🇷 Türkçe:
+  Başlık: Hızlı Rezervasyon
+  Buton: Rezervasyon Yap
+
+🇬🇧 English:
+  Başlık: Quick Booking
+  Buton: Book Now
+
+✅ Mobilde Göster: Evet
+✅ Desktop'ta Göster: Evet
+✅ Aktif: Evet
+
+→ KAYDET
+
+
+ADIM 3: WhatsApp Widget Ekle
+--------------------------------
+Widget Tipi: WhatsApp Widget
+Konum: Sol Alt (bottom-left)
+Telefon: +905551234567
+
+🇹🇷 Türkçe:
+  Başlık: WhatsApp Destek
+  İçerik: Size nasıl yardımcı olabiliriz?
+
+🇬🇧 English:
+  Başlık: WhatsApp Support
+  İçerik: How can we help you?
+
+→ KAYDET
+
+
+ADIM 4: Kampanya Widget Ekle
+--------------------------------
+Widget Tipi: Duyuru/Kampanya
+Konum: Üst Orta (top-center)
+Sayfalar: Sadece ana sayfa
+
+🇹🇷 Türkçe:
+  Başlık: 🎉 Yaz Kampanyası!
+  İçerik: Haziran ayında %30 indirim!
+  Buton: Detayları Gör
+
+🇬🇧 English:
+  Başlık: 🎉 Summer Campaign!
+  İçerik: 30% discount in June!
+  Buton: See Details
+
+→ KAYDET
+
+
+==============================================
+📍 KONUM REHBERİ
+==============================================
+
+ÖNER İLEN KONUMLAR:
+--------------------
+✅ Sağ Alt (bottom-right)    → Rezervasyon, Ana CTA
+✅ Sol Alt (bottom-left)     → WhatsApp, Destek
+✅ Üst Orta (top-center)     → Kampanya, Duyuru
+✅ Sağ Üst (top-right)       → Bildirimler
+✅ Sol Üst (top-left)        → Ekstra bilgiler
+
+
+==============================================
+🔧 ÖZEL AYARLAR
+==============================================
+
+REZERVASYON WIDGET:
+-------------------
+- Tetikleme: hover (üzerine gelince açılır)
+- Arka Plan: #1e40af (Mavi)
+- Animasyon: slide-up
+
+WHATSAPP WIDGET:
+-------------------
+- Telefon: +90 555 123 45 67
+- Mesaj: "Merhaba! Bilgi almak istiyorum."
+- Renk: #25D366 (WhatsApp Yeşili)
+- İkon: 60px
+
+KAMPANYA WIDGET:
+-------------------
+- Arka Plan: #f59e0b (Turuncu)
+- Kapatılabilir: Evet
+- Link: /kampanya
+- Gösterim Süresi: 5000ms
+
+
+==============================================
+🎯 SAYFA AYARLARI
+==============================================
+
+TÜM SAYFALARDA:
+--------------
+["all"]
+
+SADECE ANA SAYFADA:
+------------------
+["anasayfa"]
+
+ANA SAYFA VE İLETİŞİM:
+---------------------
+["anasayfa","iletisim"]
+
+ANA SAYFA HARİÇ TÜMÜ:
+--------------------
+["!anasayfa"]
+
+
+==============================================
+✅ TEST LİSTESİ
+==============================================
+
+☐ SQL kuruldu mu?
+☐ Admin menüde "Widget Yönetimi" var mı?
+☐ Yeni widget ekleyebildin mi?
+☐ Widget ana sayfada görünüyor mu?
+☐ Mobilde widget görünüyor mu?
+☐ Dil değiştirince içerik değişiyor mu?
+☐ Hover çalışıyor mu? (Rezervasyon widget)
+☐ WhatsApp linki açılıyor mu?
+☐ Kampanya kapatılabiliyor mu?
+
+
+==============================================
+🆘 SORUN GİDERME
+==============================================
+
+Widget Görünmüyor?
+------------------
+✅ Widget "Aktif" mi?
+✅ Doğru sayfada mısınız?
+✅ "Mobilde Göster" işaretli mi?
+✅ Tarayıcı cache'ini temizleyin (CTRL+F5)
+
+SQL Hatası?
+-----------
+✅ sql/widget_system.sql dosyası var mı?
+✅ phpMyAdmin'de doğru veritabanını seçtiniz mi?
+
+Admin Panelde Görünmüyor?
+-------------------------
+✅ widget-manager.php dosyası var mı?
+✅ Admin menüye eklediniz mi?
+
+
+==============================================
+📚 DETAYLI DÖKÜMANTASYON
+==============================================
+
+Daha fazla bilgi için:
+→ WIDGET_SISTEMI_KURULUM.md
+
+
+==============================================
+🎉 BAŞARILAR!
+==============================================
+
+Artık profesyonel widget sisteminiz hazır!
+
+- Rezervasyon widget'ı → Sağ altta
+- WhatsApp destek → Sol altta
+- Kampanyalar → Üstte
+- Çok dilli içerik ✅
+- Mobil uyumlu ✅
+- Kolay yönetim ✅
+
+İYİ KULANIMLAR! 🚀
+==============================================
+

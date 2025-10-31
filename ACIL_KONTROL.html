@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 ACİL KONTROL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #dc2626;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .problem {
+            background: #fee;
+            border-left: 5px solid #dc2626;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .problem h2 {
+            color: #dc2626;
+            margin-top: 0;
+        }
+        .solution {
+            background: #d1fae5;
+            border-left: 5px solid #059669;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .solution h2 {
+            color: #059669;
+            margin-top: 0;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.6);
+        }
+        .btn-green {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 5px 15px rgba(5, 150, 105, 0.4);
+        }
+        .btn-green:hover {
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.6);
+        }
+        .center {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .code {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 ACİL KONTROL GEREKLİ!</h1>
+        
+        <div class="problem">
+            <h2>❌ SORUN 1: Header Warning</h2>
+            <p><strong>Warning:</strong> Cannot modify header information - headers already sent</p>
+            <p><strong>Durum:</strong> ✅ DÜZELTİLDİ!</p>
+            <p>Cookie ayarlama hatası düzeltildi. Artık uyarı görünmeyecek.</p>
+        </div>
+        
+        <div class="problem">
+            <h2>❌ SORUN 2: Admin Panelde Dil Sekmeleri</h2>
+            <p>Admin panelde sayfa eklerken <strong>sadece TR görünüyor</strong>, diğer diller yok.</p>
+            <p><strong>Sebep:</strong> Muhtemelen sadece TR dili aktif.</p>
+        </div>
+        
+        <div class="solution">
+            <h2>✅ ADIM 1: Dil Durumunu Kontrol Et</h2>
+            <p>Bu test sayfası size <strong>kaç dil aktif</strong> olduğunu gösterecek:</p>
+            <div class="center">
+                <a href="admin/test_active_languages.php" class="btn" target="_blank">
+                    🔍 DİL DURUMUNU KONTROL ET
+                </a>
+            </div>
+            <p><strong>Beklenen Sonuç:</strong> "Toplam Aktif Dil: <strong>7</strong>"</p>
+            <p><strong>Eğer 1 veya daha az görüyorsanız:</strong> ADIM 2'ye geçin!</p>
+        </div>
+        
+        <div class="solution">
+            <h2>✅ ADIM 2: Dilleri Aktif Et</h2>
+            <p>phpMyAdmin → <code>u226523160_marina</code> veritabanı → SQL sekmesi</p>
+            <p>Aşağıdaki SQL'i çalıştırın:</p>
+            <div class="code">
+-- Tüm dilleri aktif yap
+UPDATE languages SET is_active = 1;
+
+-- Kontrol et (7 satır dönmeli)
+SELECT code, name, flag, is_active 
+FROM languages 
+ORDER BY code;
+            </div>
+        </div>
+        
+        <div class="solution">
+            <h2>✅ ADIM 3: Dil Yönetimi Sayfasını Kontrol Et</h2>
+            <p>Admin paneldeki dil yönetimi sayfasından da aktif/pasif yapabilirsiniz:</p>
+            <div class="center">
+                <a href="admin/language-manager.php" class="btn btn-green" target="_blank">
+                    ⚙️ DİL YÖNETİMİ
+                </a>
+            </div>
+            <p>Her dilin "Durum" kolonu <strong style="color: #059669;">Aktif</strong> olmalı!</p>
+        </div>
+        
+        <div class="solution">
+            <h2>✅ ADIM 4: Sayfa Formunu Tekrar Aç</h2>
+            <p>Tüm dilleri aktif yaptıktan sonra:</p>
+            <div class="center">
+                <a href="admin/page_form.php" class="btn" target="_blank">
+                    📝 SAYFA FORMU
+                </a>
+            </div>
+            <p><strong>Beklenen Sonuç:</strong></p>
+            <p>7 dil sekmesi görmelisiniz:</p>
+            <div style="background: #f3f4f6; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                <strong>📝 Sayfa Başlığı (Tüm Diller)</strong><br>
+                <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span style="background: #2563eb; color: white; padding: 5px 15px; border-radius: 5px;">TR Türkçe</span>
+                    <span style="background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 5px;">EN English</span>
+                    <span style="background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 5px;">DE Deutsch</span>
+                    <span style="background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 5px;">RU Русский</span>
+                    <span style="background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 5px;">AR العربية</span>
+                    <span style="background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 5px;">IT Italiano</span>
+                    <span style="background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 5px;">FR Français</span>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #fff3cd; border: 2px solid #fbbf24; padding: 20px; border-radius: 10px; margin-top: 30px;">
+            <h3 style="margin-top: 0; color: #92400e;">⚡ HIZLI ÇÖZÜM</h3>
+            <p>Eğer yukarıdaki adımlar çok uzunsa, direkt phpMyAdmin'den şu SQL'i çalıştırın:</p>
+            <div class="code">
+UPDATE languages SET is_active = 1;
+            </div>
+            <p>Sonra sayfayı yenileyin: <strong>CTRL + F5</strong></p>
+        </div>
+        
+        <div class="center" style="margin-top: 40px;">
+            <p style="font-size: 1.2em; color: #6b7280;">
+                Önce <strong>ADIM 1</strong>'i açın ve ekran görüntüsünü gönderin! 📸
+            </p>
+            <a href="admin/test_active_languages.php" class="btn btn-green" target="_blank" style="font-size: 1.3em;">
+                🚀 HEMEN TEST ET
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+

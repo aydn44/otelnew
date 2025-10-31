@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════════
+  SUNUCUYA YÜKLENMESİ GEREKEN DOSYALAR
+═══════════════════════════════════════════════════════════════════
+
+✅ YENİ EKLENEN DOSYALAR:
+───────────────────────────────────────────────────────────────────
+
+📁 helpers/
+  └─ LanguageHelper.php              [YENİ - ÇOK DİL SİSTEMİ]
+
+📁 includes/
+  ├─ language_selector.php           [YENİ - DİL SEÇİCİ]
+  └─ layout.php                      [GÜNCELLENDİ - MOBİL MENÜ]
+
+📁 pages/
+  └─ anasayfa.php                    [GÜNCELLENDİ - ÇOK DİLLİ]
+
+📁 admin/
+  ├─ homepage-management.php         [GÜNCELLENDİ - ÇOK DİLLİ]
+  └─ includes/                       [YENİ KLASÖR]
+      ├─ multilang_forms.php         [YENİ - FORM YARDIMCILARI]
+      └─ homepage_save_handlers.php  [YENİ - KAYDETME FONKSİYONLARI]
+
+📁 sql/
+  └─ homepage_multilang_setup.sql    [YENİ - VERİTABANI KURULUM]
+
+📄 index.php                         [GÜNCELLENDİ - ANASAYFA YÖNLENDİRME]
+
+───────────────────────────────────────────────────────────────────
+
+📚 DÖKÜMANTASYON DOSYALARI (Opsiyonel):
+───────────────────────────────────────────────────────────────────
+
+📄 YUKLE_VE_CALISTIR.txt            [Hızlı başlangıç rehberi]
+📄 KURULUM_TALIMATLARI.txt          [Detaylı kurulum kılavuzu]
+📄 COKLU_DIL_SISTEMI_README.md      [Teknik dokümantasyon]
+📄 TEST_CHECKLIST.md                [Test kontrol listesi]
+📄 DOSYA_LISTESI.txt                [Bu dosya]
+
+NOT: Dokümantasyon dosyalarını sunucuya yüklemenize gerek yok.
+     Bunlar sadece bilgi amaçlıdır.
+
+═══════════════════════════════════════════════════════════════════
+
+🔧 DOSYA İZİNLERİ (Yüklemeden sonra):
+───────────────────────────────────────────────────────────────────
+
+chmod 755 helpers/LanguageHelper.php
+chmod 755 includes/language_selector.php
+chmod 755 admin/includes/multilang_forms.php
+chmod 755 admin/includes/homepage_save_handlers.php
+
+═══════════════════════════════════════════════════════════════════
+
+📦 YÜKLEME SIRASI (Önerilen):
+───────────────────────────────────────────────────────────────────
+
+1. helpers/ klasörünü yükle
+2. includes/ klasörünü yükle
+3. pages/ klasörünü yükle
+4. admin/includes/ klasörünü oluştur ve içindeki dosyaları yükle
+5. admin/homepage-management.php dosyasını yükle
+6. index.php dosyasını yükle
+7. sql/ klasörünü yükle
+8. Veritabanı SQL scriptini çalıştır
+
+═══════════════════════════════════════════════════════════════════
+
+✨ TOPLAM: 8 Dosya + 1 SQL Script
+
+═══════════════════════════════════════════════════════════════════
+

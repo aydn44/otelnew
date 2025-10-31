@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 Dil Sistemi Sorun Çözümü</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .content {
+            padding: 40px;
+        }
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+        .step h2 {
+            display: inline;
+            color: #2c3e50;
+            font-size: 1.5em;
+        }
+        .step p {
+            margin: 15px 0 15px 55px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 10px 55px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.6);
+        }
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            border: 1px solid #28a745;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 55px;
+            overflow-x: auto;
+        }
+        .problem {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+        .icon {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Dil Sistemi Sorun Çözümü</h1>
+            <p style="margin-top: 10px;">Adım adım sorunlarınızı çözelim</p>
+        </div>
+        
+        <div class="content">
+            <!-- Mevcut Sorunlar -->
+            <div class="step problem">
+                <span class="step-number">⚠️</span>
+                <h2>Tespit Edilen Sorunlar</h2>
+                <p>
+                    ❌ Kullanıcı tarafında dil seçici görünmüyor<br>
+                    ❌ Admin panelinde sadece TR sekmesi var<br>
+                    ❌ Menüde karışık diller (İLETİŞİM + الصفحة الرئيسية)
+                </p>
+            </div>
+
+            <!-- ADIM 1: Kapsamlı Test -->
+            <div class="step">
+                <span class="step-number">1</span>
+                <h2>Kapsamlı Sistem Testi</h2>
+                <p>
+                    Önce sistemin tam durumunu görelim. Bu test sayfası size:
+                </p>
+                <ul style="margin-left: 70px; line-height: 2;">
+                    <li>✅ Veritabanındaki tüm dilleri</li>
+                    <li>✅ Aktif/pasif durumları</li>
+                    <li>✅ Bayrak eksikliklerini</li>
+                    <li>✅ LanguageHelper durumunu</li>
+                </ul>
+                <p>gösterecek.</p>
+                <a href="test_language_system.php" class="btn" target="_blank">🔍 Sistem Testini Başlat</a>
+            </div>
+
+            <!-- ADIM 2: Türkçe'ye Geç -->
+            <div class="step">
+                <span class="step-number">2</span>
+                <h2>Dili Türkçe'ye Çevir</h2>
+                <p>
+                    Tarayıcınız Arapça algıladığı için menü karışık görünüyor. 
+                    Önce Türkçe'ye geçelim:
+                </p>
+                <a href="set_turkish.php" class="btn" target="_blank">🇹🇷 Türkçe'ye Geç</a>
+            </div>
+
+            <!-- ADIM 3: Dil Yönetimi -->
+            <div class="step">
+                <span class="step-number">3</span>
+                <h2>Dil Ayarlarını Kontrol Et</h2>
+                <p>
+                    Admin panelinden tüm dillerin aktif olduğundan emin olun:
+                </p>
+                <a href="admin/language-manager.php" class="btn" target="_blank">⚙️ Dil Yönetimi</a>
+                <p>
+                    <strong>Kontrol Listesi:</strong>
+                </p>
+                <ul style="margin-left: 70px; line-height: 2;">
+                    <li>✅ 7 dil olmalı (TR, EN, DE, RU, AR, IT, FR)</li>
+                    <li>✅ Hepsi "Aktif" durumda olmalı</li>
+                    <li>✅ Her dilin bayrağı görünmeli</li>
+                    <li>✅ TR varsayılan dil olmalı</li>
+                </ul>
+            </div>
+
+            <!-- ADIM 4: Bayrak Kontrol -->
+            <div class="step warning">
+                <span class="step-number">4</span>
+                <h2>Bayrakları Kontrol Et</h2>
+                <p>
+                    Eğer bazı dillerin bayrakları yoksa, phpMyAdmin'den şu SQL'i çalıştırın:
+                </p>
+                <div class="code">
+UPDATE languages SET flag = '🇹🇷' WHERE code = 'tr';
+UPDATE languages SET flag = '🇬🇧' WHERE code = 'en';
+UPDATE languages SET flag = '🇩🇪' WHERE code = 'de';
+UPDATE languages SET flag = '🇷🇺' WHERE code = 'ru';
+UPDATE languages SET flag = '🇸🇦' WHERE code = 'ar';
+UPDATE languages SET flag = '🇮🇹' WHERE code = 'it';
+UPDATE languages SET flag = '🇫🇷' WHERE code = 'fr';
+                </div>
+            </div>
+
+            <!-- ADIM 5: Dilleri Aktif Et -->
+            <div class="step warning">
+                <span class="step-number">5</span>
+                <h2>Tüm Dilleri Aktif Et</h2>
+                <p>
+                    Eğer bazı diller pasifse, phpMyAdmin'den şu SQL'i çalıştırın:
+                </p>
+                <div class="code">
+UPDATE languages SET is_active = 1;
+                </div>
+                <p>
+                    Bu komut tüm dilleri aktif hale getirir.
+                </p>
+            </div>
+
+            <!-- ADIM 6: Cache Temizle -->
+            <div class="step">
+                <span class="step-number">6</span>
+                <h2>Tarayıcı Cache'ini Temizle</h2>
+                <p>
+                    Değişikliklerin görünmesi için:
+                </p>
+                <ul style="margin-left: 70px; line-height: 2;">
+                    <li><strong>Chrome/Edge:</strong> CTRL + SHIFT + DELETE</li>
+                    <li><strong>Hızlı Yenileme:</strong> CTRL + F5</li>
+                    <li><strong>Tam Temizlik:</strong> Önbellek ve çerezleri temizle</li>
+                </ul>
+            </div>
+
+            <!-- ADIM 7: Kontrol -->
+            <div class="step success">
+                <span class="step-number">7</span>
+                <h2>Sonuçları Kontrol Et</h2>
+                <p><strong>Kullanıcı Tarafı (Ana Sayfa):</strong></p>
+                <ul style="margin-left: 70px; line-height: 2;">
+                    <li>✅ Sağ üstte dil seçici var mı? (🇹🇷 TR ⌄)</li>
+                    <li>✅ Dil seçiciye tıklayınca 7 dil görünüyor mu?</li>
+                    <li>✅ Menü Türkçe mi? (İLETİŞİM, GALERİ, HAKKIMIZDA)</li>
+                </ul>
+                
+                <a href="index.php" class="btn" target="_blank">🏠 Ana Sayfayı Kontrol Et</a>
+                
+                <p style="margin-top: 20px;"><strong>Admin Paneli:</strong></p>
+                <ul style="margin-left: 70px; line-height: 2;">
+                    <li>✅ Sayfa ekle/düzenle formunda 7 dil sekmesi var mı?</li>
+                    <li>✅ Her dilde içerik girebiliyor musunuz?</li>
+                </ul>
+                
+                <a href="admin/page_form.php" class="btn" target="_blank">📝 Admin Formunu Kontrol Et</a>
+            </div>
+
+            <!-- Hızlı Bağlantılar -->
+            <div style="background: #e9ecef; padding: 30px; border-radius: 10px; margin-top: 30px; text-align: center;">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">🚀 Hızlı Bağlantılar</h3>
+                <a href="test_language_system.php" class="btn" target="_blank" style="margin: 5px;">🔍 Tam Test</a>
+                <a href="set_turkish.php" class="btn" target="_blank" style="margin: 5px;">🇹🇷 Türkçe</a>
+                <a href="admin/language-manager.php" class="btn" target="_blank" style="margin: 5px;">⚙️ Dil Yönetimi</a>
+                <a href="admin/debug_page_form.php" class="btn" target="_blank" style="margin: 5px;">🔧 Admin Debug</a>
+            </div>
+
+            <!-- Destek -->
+            <div style="margin-top: 30px; padding: 20px; border-top: 2px solid #e9ecef; text-align: center; color: #6c757d;">
+                <p><strong>💡 İpucu:</strong> Adımları sırayla takip edin. Her adımdan sonra test edin.</p>
+                <p style="margin-top: 10px;">Sorun devam ederse test sonuçlarını paylaşın!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

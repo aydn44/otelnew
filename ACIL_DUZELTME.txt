@@ -1,0 +1,50 @@
+========================================
+🚨 ACİL DÜZELTıLDİ
+========================================
+
+HATA:
+"Column not found: 1054 Unknown column 'flag_icon'"
+
+NEREDE:
+admin/language-manager.php
+
+SEBEP:
+SQL sorgusu hala eski kolonu arıyordu:
+  COALESCE(flag, flag_icon, '🌐')
+
+ÇÖZÜM:
+Sadece 'flag' kolonunu kullan:
+  flag
+
+========================================
+YAPTIĞIM DEĞİŞİKLİK:
+========================================
+
+admin/language-manager.php:
+- SQL sorgusunu basitleştirdim
+- flag_icon referansını kaldırdım
+- COALESCE'leri kaldırdım (artık gerek yok)
+
+========================================
+ŞİMDİ YAPMANIZ GEREKEN:
+========================================
+
+1. Sayfayı yenileyin:
+   CTRL + F5 (hard refresh)
+
+2. Beklenen sonuç:
+   ✅ 7 dil görünmeli
+   ✅ Bayraklar görünmeli
+   ✅ Hata mesajı OLMAMALI
+
+3. Eğer hala hata varsa:
+   phpMyAdmin → SQL →
+   SHOW COLUMNS FROM languages LIKE 'flag%';
+   
+   Sonuç:
+   - 'flag' var mı? ✅
+   - 'flag_icon' var mı? ❌ olmalı
+
+========================================
+
+

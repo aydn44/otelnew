@@ -1,0 +1,130 @@
+========================================
+✅ NAVIGASYON DİL DESTEĞİ EKLENDİ!
+========================================
+
+SORUN:
+------
+Menüde (navigasyon) sayfa isimleri her zaman Türkçe görünüyordu.
+Dil değiştirilince menü isimleri değişmiyordu.
+
+ÇÖZÜM:
+------
+✅ PageRepository->getMenuPages() metodu güncellendi
+✅ Mevcut dile göre sayfa başlıklarını çekiyor
+✅ Çeviri yoksa varsayılan dili (TR) gösteriyor
+✅ index.php güncellendi
+
+========================================
+📝 NASIL ÇALIŞIYOR?
+========================================
+
+Kullanıcı dil değiştirdiğinde:
+-------------------------------
+1. Sayfa yenilenir
+2. Mevcut dil cookie'den okunur
+3. Menü sayfaları o dildeki çevirilerle çekilir
+4. Navigasyonda görünür
+
+Örnek:
+------
+🇹🇷 Türkçe:
+  - Hakkımızda
+  - İletişim
+  - Galeri
+
+🇬🇧 English:
+  - About Us
+  - Contact
+  - Gallery
+
+🇩🇪 Deutsch:
+  - Über uns
+  - Kontakt
+  - Galerie
+
+========================================
+🎯 SAYFA ÇEVİRİLERİ NASIL EKLENİR?
+========================================
+
+Admin Panel → Sayfa Yönetimi → Sayfa Düzenle
+
+ŞU ANDA:
+--------
+Sayfalar için henüz çok dilli form YOK.
+Sayfa başlıkları page_translations tablosunda manuel eklenmeli.
+
+GELECEKİN İÇİN:
+--------------
+admin/page_form.php dosyasına dil sekmeleri eklenecek.
+
+========================================
+📊 MANUEL ÇEVİRİ EKLEME (GEÇİCİ)
+========================================
+
+phpMyAdmin → SQL → Aşağıdaki örnekleri kullan:
+
+-- Hakkımızda Sayfası Çevirileri
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'en', 'About Us', content FROM pages WHERE slug = 'hakkimizda'
+ON DUPLICATE KEY UPDATE title = 'About Us';
+
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'de', 'Über uns', content FROM pages WHERE slug = 'hakkimizda'
+ON DUPLICATE KEY UPDATE title = 'Über uns';
+
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'ru', 'О нас', content FROM pages WHERE slug = 'hakkimizda'
+ON DUPLICATE KEY UPDATE title = 'О нас';
+
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'ar', 'معلومات عنا', content FROM pages WHERE slug = 'hakkimizda'
+ON DUPLICATE KEY UPDATE title = 'معلومات عنا';
+
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'it', 'Chi Siamo', content FROM pages WHERE slug = 'hakkimizda'
+ON DUPLICATE KEY UPDATE title = 'Chi Siamo';
+
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'fr', 'À Propos', content FROM pages WHERE slug = 'hakkimizda'
+ON DUPLICATE KEY UPDATE title = 'À Propos';
+
+-- İletişim Sayfası Çevirileri
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'en', 'Contact', content FROM pages WHERE slug = 'iletisim'
+ON DUPLICATE KEY UPDATE title = 'Contact';
+
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'de', 'Kontakt', content FROM pages WHERE slug = 'iletisim'
+ON DUPLICATE KEY UPDATE title = 'Kontakt';
+
+-- Galeri Sayfası Çevirileri  
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'en', 'Gallery', content FROM pages WHERE slug = 'galeri'
+ON DUPLICATE KEY UPDATE title = 'Gallery';
+
+INSERT INTO page_translations (page_id, language_code, title, content) 
+SELECT id, 'de', 'Galerie', content FROM pages WHERE slug = 'galeri'
+ON DUPLICATE KEY UPDATE title = 'Galerie';
+
+========================================
+✅ TEST ETME
+========================================
+
+1. Ana sayfayı aç
+2. Menüye bak (Türkçe isimleri görmelisin)
+3. Dili İngilizce'ye değiştir
+4. Menü isimleri İngilizce olmalı!
+5. Almanca'ya değiştir
+6. Menü isimleri Almanca olmalı!
+
+========================================
+🚀 SONUÇ
+========================================
+
+✅ Navigasyon artık çok dilli!
+✅ Dil değişince menü isimleri değişiyor
+✅ Çeviri yoksa Türkçe gösteriliyor
+✅ Tam entegre sistem
+
+========================================
+

@@ -1,0 +1,205 @@
+═══════════════════════════════════════════════════════════════════
+  ÇOK DİLLİ OTELSİTESİ - KURULUM TALİMATLARI
+═══════════════════════════════════════════════════════════════════
+
+📦 DOSYA YÜKLEME ADIMLARI:
+
+1. FTP/SFTP ile Bağlan
+   - Host: ftp.extranetpro.com (veya sunucu IP'niz)
+   - Kullanıcı: FTP kullanıcı adınız
+   - Şifre: FTP şifreniz
+   - Port: 21 (veya 22 SFTP için)
+
+2. Tüm Dosyaları Yükle
+   ✓ helpers/ klasörünü yükle
+   ✓ includes/ klasörünü yükle
+   ✓ pages/ klasörünü yükle
+   ✓ admin/includes/ klasörünü yükle
+   ✓ admin/homepage-management.php dosyasını yükle
+   ✓ sql/ klasörünü yükle
+   ✓ index.php dosyasını yükle
+
+3. Dosya İzinlerini Ayarla (SSH veya FTP ile):
+   chmod 755 helpers/LanguageHelper.php
+   chmod 755 includes/language_selector.php
+   chmod 755 admin/includes/multilang_forms.php
+   chmod 755 admin/includes/homepage_save_handlers.php
+
+═══════════════════════════════════════════════════════════════════
+  💾 VERİTABANI KURULUMU
+═══════════════════════════════════════════════════════════════════
+
+YÖNTEM 1: phpMyAdmin ile (Kolay)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. cPanel'e giriş yapın
+2. phpMyAdmin'i açın
+3. Sol taraftan "u226523160_marina" veritabanını seçin
+4. Üstteki "SQL" sekmesine tıklayın
+5. sql/homepage_multilang_setup.sql dosyasını açın
+6. Tüm içeriği kopyalayıp SQL kutusuna yapıştırın
+7. "Git" butonuna tıklayın
+8. Başarılı mesajı görüyorsanız tamamdır!
+
+YÖNTEM 2: SSH ile (Hızlı)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ssh kullanıcıadınız@sunucunuz.com
+cd public_html
+mysql -u u226523160_marina -p u226523160_marina < sql/homepage_multilang_setup.sql
+# Şifre: 31Ultra31.
+
+═══════════════════════════════════════════════════════════════════
+  ✅ KURULUM KONTROLÜ
+═══════════════════════════════════════════════════════════════════
+
+1. Ana Sayfayı Ziyaret Edin:
+   https://siteniz.com/
+   
+2. Kontrol Listesi:
+   □ Sayfa yükleniyor mu?
+   □ Sağ üstte dil seçici görünüyor mu? (🇹🇷 TR)
+   □ Dil seçiciye tıklayınca dropdown açılıyor mu?
+   □ Başka dil seçtiğinizde URL değişiyor mu? (?lang=en)
+   □ Mobilde hamburger menü çalışıyor mu?
+
+3. Admin Paneli Kontrolü:
+   https://siteniz.com/admin/homepage-management.php
+   
+   □ Slider ekle butonuna tıklayın
+   □ Modal açılıyor mu?
+   □ Dil sekmeleri görünüyor mu?
+   □ Her dil için ayrı alan var mı?
+
+═══════════════════════════════════════════════════════════════════
+  🎨 İLK İÇERİK GİRİŞİ
+═══════════════════════════════════════════════════════════════════
+
+1. Admin Panel'e Giriş Yapın
+   https://siteniz.com/admin/login.php
+
+2. Ana Sayfa Yönetimi'ne Gidin
+   https://siteniz.com/admin/homepage-management.php
+
+3. Yeni Slider Ekle:
+   ✓ Resim yükleyin
+   ✓ Türkçe sekmesinde başlık girin
+   ✓ İngilizce sekmesine geçin
+   ✓ İngilizce başlık girin
+   ✓ Diğer diller için tekrarlayın
+   ✓ Kaydet butonuna tıklayın
+
+4. Ana Sayfada Test Edin:
+   ✓ Ana sayfayı açın
+   ✓ Dili Türkçe'ye çevirip kontrol edin
+   ✓ Dili İngilizce'ye çevirip kontrol edin
+   ✓ Slider başlıklarının değiştiğini görün
+
+═══════════════════════════════════════════════════════════════════
+  🔧 SORUN GİDERME
+═══════════════════════════════════════════════════════════════════
+
+SORUN: Dil seçici görünmüyor
+ÇÖZÜM:
+1. Veritabanında "languages" tablosu var mı kontrol edin:
+   SELECT * FROM languages;
+
+2. En az 2 dil aktif mi kontrol edin:
+   SELECT * FROM languages WHERE is_active = 1;
+
+3. Browser console'da hata var mı bakın (F12)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SORUN: Sayfa hata veriyor "LanguageHelper not found"
+ÇÖZÜM:
+1. helpers/LanguageHelper.php dosyası yüklendi mi kontrol edin
+2. Dosya izinleri doğru mu kontrol edin (755)
+3. require_once yolu doğru mu kontrol edin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SORUN: Çeviriler görünmüyor
+ÇÖZÜM:
+1. İlgili çeviri tablosunda kayıt var mı:
+   SELECT * FROM homepage_sliders_translations WHERE language_code = 'en';
+
+2. Cache'i temizleyin (CTRL + F5)
+
+3. Session'ı temizleyin:
+   session_destroy(); ekleyip test edin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SORUN: Mobil menü açılmıyor
+ÇÖZÜM:
+1. JavaScript console'da hata var mı bakın
+2. FontAwesome yüklenmiş mi kontrol edin
+3. Tailwind CSS yüklenmiş mi kontrol edin
+
+═══════════════════════════════════════════════════════════════════
+  📊 KURULUM SONRASI YAPILANLAR
+═══════════════════════════════════════════════════════════════════
+
+✅ 5 Dil Desteği Eklendi:
+   🇹🇷 Türkçe (Varsayılan)
+   🇬🇧 İngilizce
+   🇩🇪 Almanca
+   🇷🇺 Rusça
+   🇸🇦 Arapça (RTL desteği ile)
+
+✅ Çok Dilli Tablolar Oluşturuldu:
+   - homepage_sliders_translations
+   - homepage_sections_translations
+   - homepage_features_translations
+   - homepage_stats_translations
+   - homepage_cta_translations
+   - languages
+
+✅ Kullanıcı Arayüzü İyileştirildi:
+   - Modern dil seçici dropdown
+   - Mobil uyumlu responsive tasarım
+   - Hamburger menü
+   - Smooth animasyonlar
+   - RTL dil desteği
+
+✅ Admin Paneli Güncellendi:
+   - Dil sekmeleri eklendi
+   - Çok dilli içerik girişi
+   - Otomatik çeviri kaydı
+   - Çeviri durumu takibi
+
+✅ SEO İyileştirmeleri:
+   - Lang attribute otomatik güncelleniyor
+   - RTL dil desteği
+   - URL dil parametresi
+
+═══════════════════════════════════════════════════════════════════
+  📞 DESTEK VE BİLGİ
+═══════════════════════════════════════════════════════════════════
+
+Herhangi bir sorun yaşarsanız:
+
+1. Error log'ları kontrol edin:
+   - cPanel > Error Logs
+   - /home/kullanici/public_html/error_log
+
+2. PHP versiyonunu kontrol edin:
+   - cPanel > Select PHP Version
+   - Minimum: PHP 7.2+
+
+3. Veritabanı bağlantısını test edin:
+   - config.php dosyasındaki bilgileri kontrol edin
+
+4. Detaylı kurulum kılavuzu:
+   - COKLU_DIL_SISTEMI_README.md dosyasını okuyun
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 BAŞARILAR DİLERİZ!
+
+Tüm dosyalarınızı sunucuya yükledikten sonra yukarıdaki adımları
+takip ederek kurulumu tamamlayabilirsiniz.
+
+Her şey hazır! Sadece yükleyin ve kullanmaya başlayın! 🚀
+
+═══════════════════════════════════════════════════════════════════
+

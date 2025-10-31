@@ -1,0 +1,66 @@
+========================================
+🔧 DİL SEÇİCİ HATALARI DÜZELTİLDİ
+========================================
+
+SORUN 1: Kullanıcı Tarafında Dil Seçici Görünmüyor
+---------------------------------------------------
+SEBEP: includes/language_selector.php içinde 'flag_icon' kullanılıyordu
+FİX: 'flag' olarak değiştirildi
+
+ÖNCE:
+  echo $lang['flag_icon'];
+
+SONRA:
+  echo $lang['flag'] ?? '🌐';
+
+SORUN 2: Admin Panelde Sadece TR Görünüyor
+-------------------------------------------
+SEBEP: $activeLanguages muhtemelen boş veya sadece TR
+
+TEST İÇİN:
+  admin/debug_page_form.php açın
+  Kaç dil görünüyor?
+
+OLASI SEBEP:
+  - LanguageHelper sadece TR döndürüyor
+  - Diğer diller is_active = 0
+
+ÇÖZÜM:
+  1. admin/language-manager.php açın
+  2. Tüm dilleri aktif yapın
+  3. admin/debug_page_form.php tekrar kontrol edin
+
+========================================
+TEST ADıMLARı:
+========================================
+
+1. Ana sayfayı yenileyin (CTRL + F5)
+   → Dil seçici görünmeli (🇹🇷 TR)
+
+2. Dil seçiciye tıklayın
+   → 7 dil bayraklı görünmeli
+
+3. Arapça'dan Türkçe'ye geçin
+   → ?lang=tr
+
+4. admin/debug_page_form.php açın
+   → 7 dil görünmeli
+
+5. admin/page_form.php açın
+   → 7 dil sekmesi görünmeli
+
+========================================
+EĞER HALA SORUN VARSA:
+========================================
+
+phpMyAdmin → SQL:
+
+-- Tüm dilleri aktif yap
+UPDATE languages SET is_active = 1;
+
+-- Kontrol et
+SELECT code, name, flag, is_active FROM languages;
+
+========================================
+
+
